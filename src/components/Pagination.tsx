@@ -9,7 +9,6 @@ export function Pagination({
   totalPages,
   onPageChange,
 }: PaginationProps) {
-
   // Crear un array para generar la cantidad de páginas
   const pages = Array.from({ length: totalPages }, (_, index) => index + 1);
 
@@ -46,14 +45,13 @@ export function Pagination({
   function buildPageURL(page: number) {
     const url = new URL(window.location.href);
     url.searchParams.set("page", page.toString());
-    return `${url.pathname}?${url.searchParams.toString()}`
+    return `${url.pathname}?${url.searchParams.toString()}`;
   }
 
   return (
     <nav className="pagination">
       <a
         href={buildPageURL(currentPage - 1)}
-
         className={isFirstPage ? "disabled" : ""}
         onClick={handlePrevPage}
       >
@@ -73,7 +71,6 @@ export function Pagination({
 
       <a
         href={buildPageURL(currentPage + 1)}
-
         className={isLastPage ? "disabled" : ""}
         onClick={handleNextPage}
       >

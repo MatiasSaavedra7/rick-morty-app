@@ -7,6 +7,5 @@ export const getCharacters = async (page: number = 1): Promise<any> => {
     throw new Error("Error en la peticion.");
   }
 
-  return response.json();
-}
-
+  return await response.json();
+};
